@@ -1,118 +1,282 @@
-import React from 'react';
-import { Bell, Calendar, ArrowRight } from 'lucide-react'; // Optional: if you have lucide-react installed
-
-const notices = [
-  {
-    id: 1,
-    date: "22",
-    month: "Oct",
-    category: "Examination",
-    color: "bg-red-500",
-    title: "End Semester Examination Schedule - Autumn 2025",
-    description: "The detailed timetable for all undergraduate programs has been released. Please check your student portal.",
-  },
-  {
-    id: 2,
-    date: "20",
-    month: "Oct", 
-    category: "Events",
-    color: "bg-blue-500",
-    title: "Annual Tech Symposium: Innovate 2026",
-    description: "Registration is now open for the annual technology symposium. Guest speakers from Top-tier tech firms will be attending.",
-  },
-  {
-    id: 3,
-    date: "18",
-    month: "Oct",
-    category: "Holiday",
-    color: "bg-green-500",
-    title: "Mid-Term Break Announcement",
-    description: "University will remain closed from Oct 25th to Oct 30th for the mid-term autumn break.",
-  },
-  {
-    id: 4,
-    date: "15",
-    month: "Oct",
-    category: "Placement",
-    color: "bg-amber-500",
-    title: "Mock Interview Sessions for Final Year Students",
-    description: "Career cell is organizing mock interview drills starting next Monday. Mandatory for all placement-enrolled students.",
-  },
+import React, { useState, useEffect, useRef } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import api from '../api/axios'
+const noticeTypes = [
+  'Announcements',
+  'Newsletters',
+  'Recent News',
+  'Job Openings',
+  'International',
 ];
 
+const allTabs = ['All', ...noticeTypes];
+
 const NoticeBoard = () => {
+  const [notices, setNotices] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedType, setSelectedType] = useState('All');
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+  const tableRef = useRef(null);
+
+  const [searchParams] = useSearchParams();
+
+  useEffect(() => {
+    const typeFromUrl = searchParams.get('type');
+    if (typeFromUrl && allTabs.includes(typeFromUrl)) {
+      setSelectedType(typeFromUrl);
+    } else {
+      setSelectedType('All');
+    }
+  }, [searchParams]);
+
+
+
+  useEffect(() => {
+    const fetchNotices = async () => {
+      setLoading(true);
+      try {
+        const response = await api.get(
+          'admin/notices/all?page=0&size=200&sortBy=createdAt&direction=desc&onlyActive=true'
+        );
+
+        const data = response.data;
+
+        if (data.isError) {
+          throw new Error(data.message || 'Error');
+        }
+
+        setNotices(data.responseBody?.notices || []);
+      } catch (err) {
+        console.error('Notice fetch error:', err);
+        setNotices([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchNotices();
+  }, []);
+
+  // Reset page on type change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedType]);
+
+  // Filter by type
+  const filteredNotices = notices.filter((notice) => {
+    if (selectedType === 'All') return true;
+    const typeMatch = notice.title.match(/^\[([^\]]+)\]/);
+    return typeMatch && typeMatch[1] === selectedType;
+  });
+
+  // Extract clean title and type
+  const getNoticeData = (notice) => {
+    const typeMatch = notice.title.match(/^\[([^\]]+)\]\s*(.*)/);
+    const type = typeMatch ? typeMatch[1] : 'Uncategorized';
+    const cleanTitle = typeMatch ? typeMatch[2].trim() || 'Untitled' : notice.title.trim() || 'Untitled';
+    return { type, cleanTitle };
+  };
+
+  // Pagination
+  const indexOfLast = currentPage * itemsPerPage;
+  const indexOfFirst = indexOfLast - itemsPerPage;
+  const currentNotices = filteredNotices.slice(indexOfFirst, indexOfLast);
+  const totalPages = Math.ceil(filteredNotices.length / itemsPerPage);
+
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+    tableRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleTabClick = (type) => {
+    setSelectedType(type);
+
+    if (type === 'All') {
+      window.history.replaceState(null, '', '/notice-board');
+    } else {
+      window.history.replaceState(null, '', `/notice-board?type=${type}`);
+    }
+
+    tableRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const formatDate = (dateString) => {
+    return new Date(dateString).toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
+  };
+
+  const truncateDescription = (text, maxLength = 150) => {
+    if (!text) return '—';
+    return text.length > maxLength ? `${text.substring(0, maxLength)}...` : text;
+  };
+
+  const getTypeColor = (type) => {
+    const colors = {
+      'Announcements': 'bg-purple-100 text-purple-800',
+      'Newsletters': 'bg-green-100 text-green-800',
+      'Recent News': 'bg-blue-100 text-blue-800',
+      'Job Openings': 'bg-yellow-100 text-yellow-800',
+      'International': 'bg-red-100 text-red-800',
+      'Uncategorized': 'bg-gray-100 text-gray-800',
+    };
+    return colors[type] || 'bg-gray-100 text-gray-800';
+  };
+
   return (
-    <div className="max-w-4xl mx-auto p-6 bg-slate-50 min-h-screen">
-      {/* Header Section */}
-      <div className="flex items-center justify-between mb-8 border-b border-slate-200 pb-4">
-        <div className="flex items-center gap-3">
-          <div className="bg-[#43559d] p-2 rounded-lg text-white">
-            <Bell size={24} />
-          </div>
-          <h2 className="text-3xl font-bold text-slate-800 tracking-tight">University Notice Board</h2>
+    <div className="min-h-screen bg-gray-100">
+      {/* Header */}
+      <div className="bg-blue-900 text-white py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-5xl font-bold">Notice Board</h1>
+          <p className="mt-4 text-xl">Latest updates from ANARYA Open University</p>
         </div>
-        <button className="text-[#43559d] font-semibold hover:underline flex items-center gap-1 transition-all">
-          View All Notices <ArrowRight size={16} />
-        </button>
       </div>
 
-      {/* Notices List */}
-      <div className="space-y-4">
-        {notices.map((notice) => (
-          <div 
-            key={notice.id} 
-            className="group flex flex-col md:flex-row bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md hover:border-[#43559d]/30 transition-all duration-300"
-          >
-            {/* Date Block */}
-            <div className="flex flex-col items-center justify-center bg-slate-100 group-hover:bg-[#43559d] group-hover:text-white transition-colors duration-300 w-full md:w-24 py-4">
-              <span className="text-2xl font-black leading-none">{notice.date}</span>
-              <span className="text-sm font-bold uppercase tracking-wider">{notice.month}</span>
-            </div>
-
-            {/* Content Block */}
-            <div className="flex-1 p-5 relative">
-              {/* Category Tag */}
-              <div className="flex items-center gap-2 mb-2">
-                <span className={`h-2 w-2 rounded-full ${notice.color}`}></span>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-                  {notice.category}
-                </span>
-              </div>
-
-              <h3 className="text-xl font-bold text-slate-800 group-hover:text-[#43559d] transition-colors mb-2">
-                {notice.title}
-              </h3>
-              
-              <p className="text-slate-500 text-sm leading-relaxed line-clamp-2">
-                {notice.description}
-              </p>
-            </div>
-
-            {/* Action Side */}
-            <div className="p-5 flex items-center justify-end md:border-l border-slate-50">
-              <button className="p-2 rounded-full bg-slate-50 text-slate-400 group-hover:bg-[#43559d]/10 group-hover:text-[#43559d] transition-all">
-                <ArrowRight size={20} />
+      {/* Tabs/Navbar */}
+      <div className="sticky top-0 bg-white shadow-md z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex overflow-x-auto py-4 space-x-8 whitespace-nowrap">
+            {allTabs.map((tab) => (
+              <button
+                key={tab}
+                onClick={() => handleTabClick(tab)}
+                className={`px-6 py-3 font-semibold text-lg transition-colors ${selectedType === tab
+                  ? 'text-blue-900 border-b-4 border-blue-900'
+                  : 'text-gray-600 hover:text-blue-900'
+                  }`}
+              >
+                {tab}
               </button>
-            </div>
+            ))}
           </div>
-        ))}
+        </div>
       </div>
 
-      {/* Quick Links / Footer Note */}
-      <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="p-4 bg-white rounded-lg border border-slate-200 text-center">
-          <Calendar className="mx-auto mb-2 text-slate-400" size={20} />
-          <span className="text-xs font-semibold text-slate-500 uppercase">Academic Calendar</span>
-        </div>
-        <div className="p-4 bg-white rounded-lg border border-slate-200 text-center">
-          <span className="text-xs font-semibold text-slate-500 uppercase">Download Forms</span>
-        </div>
-        <div className="p-4 bg-white rounded-lg border border-slate-200 text-center">
-          <span className="text-xs font-semibold text-slate-500 uppercase">Exam Portal</span>
-        </div>
+      {/* Table */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" ref={tableRef}>
+        {loading ? (
+          <div className="flex justify-center items-center py-20">
+            <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-blue-900"></div>
+            <p className="ml-6 text-xl text-gray-600">Loading notices...</p>
+          </div>
+        ) : currentNotices.length === 0 ? (
+          <div className="text-center py-20">
+            <div className="text-gray-400 text-8xl mb-6">📭</div>
+            <p className="text-2xl text-gray-600">
+              {selectedType === 'All'
+                ? 'No notices available at the moment.'
+                : `No ${selectedType} notices available.`}
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="min-w-full divide-y divide-gray-200">
+                  <thead className="bg-gray-50">
+                    <tr>
+                      <th className="px-8 py-5 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">
+                        Date
+                      </th>
+                      <th className="px-8 py-5 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">
+                        Type
+                      </th>
+                      <th className="px-8 py-5 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">
+                        Title
+                      </th>
+                      <th className="px-8 py-5 text-left text-sm font-semibold text-gray-700 uppercase tracking-wider">
+                        Description
+                      </th>
+                      <th className="px-8 py-5 text-center text-sm font-semibold text-gray-700 uppercase tracking-wider">
+                        PDF
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    {currentNotices.map((notice) => {
+                      const { type, cleanTitle } = getNoticeData(notice);
+                      return (
+                        <tr key={notice.noticeId} className="hover:bg-gray-50 transition-colors">
+                          <td className="px-8 py-6 text-sm text-gray-600 whitespace-nowrap">
+                            {formatDate(notice.createdAt)}
+                          </td>
+                          <td className="px-8 py-6">
+                            <span className={`inline-flex px-4 py-2 text-xs font-semibold rounded-full ${getTypeColor(type)}`}>
+                              {type}
+                            </span>
+                          </td>
+                          <td className="px-8 py-6 text-lg font-medium text-gray-900">
+                            {cleanTitle}
+                          </td>
+                          <td className="px-8 py-6 text-sm text-gray-700">
+                            {truncateDescription(notice.description)}
+                          </td>
+                          <td className="px-8 py-6 text-center">
+                            {notice.pdfUrl && notice.pdfUrl.endsWith('.pdf') ? (
+                              <a
+                                href={notice.pdfUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center px-5 py-3 bg-blue-900 text-white font-medium rounded-xl hover:bg-blue-800 transition"
+                              >
+                                View PDF
+                              </a>
+                            ) : (
+                              <span className="text-gray-400">—</span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+              <div className="flex justify-center items-center mt-12 space-x-4">
+                <button
+                  onClick={() => handlePageChange(currentPage - 1)}
+                  disabled={currentPage === 1}
+                  className="px-6 py-3 bg-gray-200 text-gray-700 rounded-xl hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition"
+                >
+                  Previous
+                </button>
+
+                <div className="flex space-x-2">
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                    <button
+                      key={page}
+                      onClick={() => handlePageChange(page)}
+                      className={`px-4 py-2 rounded-lg transition ${currentPage === page
+                        ? 'bg-blue-900 text-white'
+                        : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                        }`}
+                    >
+                      {page}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  onClick={() => handlePageChange(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                  className="px-6 py-3 bg-gray-200 text-gray-700 rounded-xl hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition"
+                >
+                  Next
+                </button>
+              </div>
+            )}
+          </>
+        )}
       </div>
     </div>
   );
 };
 
-export default NoticeBoard;
+export default NoticeBoard; 

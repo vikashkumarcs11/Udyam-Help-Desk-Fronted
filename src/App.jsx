@@ -2,18 +2,16 @@ import React from 'react'
 import './App.css';
 import ScrollToTop from './components/api/ScrollToTop';
 import Router from './components/router/Router';
-import Sidebar from './components/Admin/Sidebar';
-
+import axios from 'axios'
+import { Toaster } from "react-hot-toast";
 
 const App = () => {
+ 
   return (
-    <>
-
-
-      <ScrollToTop />
-      <Router /> 
-
-     
+    <>     
+     <Toaster position="top-right" reverseOrder={false} />
+        <ScrollToTop />
+        <Router />
     </>
   )
 }

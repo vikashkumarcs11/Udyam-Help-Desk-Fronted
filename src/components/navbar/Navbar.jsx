@@ -7,7 +7,7 @@ import Anaryalogo from '../assets/logo/LogoforFooter2.png';
 const navItems = [
 
   { name: 'Course', path: '/#explore-courses' },
-  { name: 'Education', path: '/education' },
+  { name: 'Online Classes', path: '/Online-Classes' },
 
 ];
 
@@ -42,13 +42,16 @@ const dropdownItems = {
   ],
 
 
+ 
+
   Notices: [
-    { name: "Announcements", path: "/notice-board" },
-    { name: "Newsletters", path: "/notice-board" },
-    { name: "News, Recent Events & Achievement", path: "/notice-board" },
-    { name: "Job Opening", path: "/notice-board" },
-    { name: "International Affairs", path: "/notice-board" },
-  ],
+  { name: "Announcements", path: "/notice-board?type=Announcements" },
+  { name: "Newsletters", path: "/notice-board?type=Newsletters" },
+  { name: "Recent News", path: "/notice-board?type=Recent News" },
+  { name: "Job Openings", path: "/notice-board?type=Job Openings" },
+  { name: "International", path: "/notice-board?type=International" },
+],
+
 
 };
 
@@ -112,11 +115,8 @@ export default function Navbar() {
 
             {navItems.map((item) => (
               <NavLink key={item.name} to={item.path}
-                className={({ isActive }) => `px-5 py-3 rounded-lg text-base font-medium transition-all duration-300
-                  ${isActive
-                    ? 'bg-red-600 text-white shadow-md'
-                    : 'text-white hover:bg-red-600/80 hover:shadow-lg hover:scale-105'
-                  }`
+                className={({ isActive }) => `px-5 py-3 rounded-lg text-base font-medium hover:bg-red-600 text-white shadow-md transition-all duration-300
+                 `
                 }   >     {item.name} 
               </NavLink>
 

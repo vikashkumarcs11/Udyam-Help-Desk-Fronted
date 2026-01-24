@@ -5,9 +5,8 @@ import { FaRegCopyright } from "react-icons/fa6";
 import { FaFacebookSquare, FaTwitterSquare, FaInstagram } from "react-icons/fa";
 import { Link } from 'react-router-dom';
 import Anaryalogo from '../assets/logo/LogoforFooter2.png'
-import LogoUniversity from '../Logo/LogoUniversity';
-const Footer = () => {
 
+const Footer = () => {
     return (
         <footer className="bg-[#1800ad]  text-white">
             <div className="px-10 mx-auto p-3  ">
@@ -89,7 +88,7 @@ const Footer = () => {
 
 
                 {/* Bottom Section: Copyright */}
-                <div className="border-t border-gray-700 py-4 flex flex-col md:flex-row justify-between items-center gap-4 text-sm ">
+                <div className="border-t border-gray-700  py-4 flex flex-col md:flex-row justify-between items-center gap-4 text-sm ">
                     <div className="flex items-center gap-2">
 
                         <FaRegCopyright className="w-3 h-4" />
@@ -107,7 +106,7 @@ const Footer = () => {
 
 const FooterLink = ({ text, path }) => (
     <li>
-        <Link to={path} className="hover:text-orange-500 hover:translate-x-1 transition-all duration-300 inline-block"> {text} </Link>
+        <Link to={path} className="hover:text-orange-500 hover:translate-x-2 transition-all duration-300 inline-block"> {text} </Link>
     </li>
 );
 

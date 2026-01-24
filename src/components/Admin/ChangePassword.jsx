@@ -1,54 +1,54 @@
 import React, { useState } from 'react';
-
+import api from '../api/axios'
 import { Eye, EyeOff } from 'lucide-react';
-
-
+import { useForm } from 'react-hook-form';
+import toast, { ToastBar } from 'react-hot-toast';
 const ChangePassword = () => {
-  // const {
-  //   register,
-  //   handleSubmit,
-  //   watch,
-  //   reset,
-  //   formState: { errors },
-  // } = useForm();
+  const {
+    register,
+    handleSubmit,
+    watch,
+    reset,
+    formState: { errors },
+  } = useForm(); 
 
-  // const [isLoading, setIsLoading] = useState(false);
-  // const [showPassword, setShowPassword] = useState(false);
-  // const [rshowPassword, setRShowPassword] = useState(false);
-  // const newPasswordValue = watch("newPassword");
-  // const confirmPasswordValue = watch("confirmPassword");
+  const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [rshowPassword, setRShowPassword] = useState(false);
+  const newPasswordValue = watch("newPassword");
+  const confirmPasswordValue = watch("confirmPassword");
 
-  // const onSubmitUser = async (data) => {
-  //   const token = localStorage.getItem("userToken");
-  //   if (!token) {
-  //     toast.error("Session expired! Kripya login karein.",{ className: "big-toast" });
-  //     return;
-  //   }
+  const onSubmitUser = async (data) => {
+    const token = localStorage.getItem("userToken");
+    if (!token) {
+      toast.error("Session expired! Kripya login karein.",{ className: "big-toast" });
+      return;
+    }
 
-  //   try {
-  //     setIsLoading(true);
-  //     const response = await api.put("api/admin/change-password",
-  //       {},
-  //       {
-  //         headers: {
-  //           'Authorization': `Bearer ${token}`,
-  //           'newPassword': data.newPassword,
-  //           'accept': '*/*'
-  //         },
-  //       }
-  //     );
-  //     if (response.data.status === 200 || response.status === 200) {
-  //       toast.success(response.data.message || "Password changed successfully! ✅",{ className: "big-toast" });
-  //       reset();
-  //     }
-  //   } catch (error) {
-  //     console.error("API Error:", error.response?.data || error.message);
-  //     const errorMessage = error.response?.data?.message || "Failed to change password.";
-  //     toast.error(errorMessage,{ className: "big-toast" });
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // };
+    try {
+      setIsLoading(true);
+      const response = await api.put("admin/change-password",
+        {},
+        {
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'newPassword': data.newPassword,
+            'accept': '*/*'
+          },
+        }
+      );
+      if (response.data.status === 200 || response.status === 200) {
+        toast.success(response.data.message || "Password changed successfully! ✅",{ className: "big-toast" });
+        reset();
+      }
+    } catch (error) {
+      console.error("API Error:", error.response?.data || error.message);
+      const errorMessage = error.response?.data?.message || "Failed to change password.";
+      toast.error(errorMessage,{ className: "big-toast" });
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <div className="max-w-lg animate-fadeIn">
@@ -57,7 +57,7 @@ const ChangePassword = () => {
         <p className="text-sm text-gray-500">Apna naya password yahan set karein.</p>
       </div>
 
-      {/* <form className="space-y-5" onSubmit={handleSubmit(onSubmitUser)}>
+      <form className="space-y-5" onSubmit={handleSubmit(onSubmitUser)}>
 
        
         <div className="relative">
@@ -129,7 +129,7 @@ const ChangePassword = () => {
         >
           {isLoading ? "Updating..." : "Update Password"}
         </button>
-      </form> */}
+      </form>
     </div>
   );
 };

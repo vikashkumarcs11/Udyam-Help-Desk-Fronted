@@ -24,11 +24,11 @@ const HomePage = () => {
   return (
     <>
 
-      <Navbar />
+     
       <Hero />
       <TheAnaryaAdvantage />
       <ExploreCourses />
-      <Footer />
+      
 
     </>
   )
