@@ -13,7 +13,7 @@ import AdminLayout from '../layout/AdminLayout';
 import AdminProfile from '../Admin/AdminProfile';
 import EditProfile from '../Admin/EditProfile'
 import ChangePasswaord from '../Admin/ChangePassword'
-import UploadImage from '../Admin/UploadImage';
+import UploadImage from '../Admin/Galley/AllPhoto';
 import UserLayout from '../layout/UserLayout'
 import AdminSign from '../Admin/AdminSign';
 import NoticeList from '../Admin/NoticeList'

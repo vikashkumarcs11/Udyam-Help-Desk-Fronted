@@ -70,8 +70,7 @@ const Footer = () => {
 
                             </ul>
                         </div>
-
-
+ 
                         {/* Column 4: Address */}
                         <div className="space-y-2  ">
                             <h3 className="text-orange-600 font-bold text-lg uppercase tracking-wider">Contact Us</h3>
@@ -81,6 +80,9 @@ const Footer = () => {
                                 <div>  <label>Email : </label><span className="hover:text-orange-400 transition-colors cursor-pointer">care.dehati@gmail.com</span>
                                 </div>
                             </div>
+
+
+                            <Link to="admin/sign-in">Login</Link>
                         </div>
 
                     </div>

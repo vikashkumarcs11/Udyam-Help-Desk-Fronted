@@ -48,7 +48,7 @@ const EditProfile = () => {
             if (data.profilePhotoPath && data.profilePhotoPath.startsWith('data:image')) {
                 toast.loading("Uploading image...", { id: "upload", className: "big-toast" });
 
-                const uploadRes = await api.post("customer/upload-base64-images-on-s3-bucket",
+                const uploadRes = await api.post("/auth/upload-base64-images-on-s3-bucket",
                     [imageBase64],
                     {
                         headers: {
