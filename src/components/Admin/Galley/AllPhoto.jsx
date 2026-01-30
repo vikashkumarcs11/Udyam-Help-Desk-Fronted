@@ -62,7 +62,7 @@ const AllPhoto = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 font-sans">
+    <div className="min-h-screen bg-slate-50 text-slate-800 font-sans mb-20">
       <Toaster position="top-right" />
 
       {/* Header Area */}

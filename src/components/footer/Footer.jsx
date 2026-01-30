@@ -49,10 +49,10 @@ const Footer = () => {
 
                             <h3 className="text-orange-500 font-bold text-lg uppercase tracking-wider"> Resources</h3>
                             <ul className="text-sm space-y-2" >
-                                <FooterLink text="Careers" />
-                                <FooterLink text="About Us" />
+                               
+                                <FooterLink text="About Us"  path='/about-university'/>
                                 <FooterLink text="FAQs" path="/faqs" />
-                                <FooterLink text="Contact Us" />
+                                 
 
                             </ul>
                         </div>

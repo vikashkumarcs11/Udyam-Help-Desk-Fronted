@@ -83,3 +83,11 @@ input[type="password"]::-ms-clear {
 }
 
 
+
+
+
+
+
+html {
+  scroll-behavior: smooth;
+}

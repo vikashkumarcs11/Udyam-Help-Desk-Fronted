@@ -22,6 +22,7 @@ import UpdateNoticeBoard from '../Admin/UpdateNoticeBoard';
 
 import ClassList from '../Admin/ClassList';
 import OnlineClasses from '../MixComponents/OnlineClasses';
+import AdminProtectedRoute from './AdminProtectedRoute';
 const Router = () => {
     return (
         <> 
@@ -42,7 +43,7 @@ const Router = () => {
 
 
                 <Route path="/admin/sign-in" element={<AdminSign />} />
-                <Route path='admin' element={<AdminLayout />}>
+                <Route path='admin' element={<AdminProtectedRoute> <AdminLayout /> </AdminProtectedRoute>}>
                     <Route path='notice-list' element={<NoticeList />} />
                     <Route path='add-notice-management' element={<AddNewNotice />} />
                     <Route path='admin_profile' element={<AdminProfile />} />

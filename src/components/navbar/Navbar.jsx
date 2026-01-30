@@ -8,12 +8,12 @@ const navItems = [
 ];
 
 const dropdownItems = {
-  About: [
-    { name: "About Uniersity", path: "/about-university" },
-    { name: "Vision & Mission", path: "/about-university" },
-    { name: "Rules & Regulations", path: "/about-university" },
-    { name: " Acts & Statutes", path: "/about-university" },
-    { name: "Institute Development Plan", path: "/about-university" },
+ About: [
+    { name: "About University", path: "/about-university#about-university" },
+    { name: "Vision & Mission", path: "/about-university#vision-mission" },
+    { name: "Rules & Regulations", path: "/about-university#rules-regulations" },
+    
+    { name: "Institutional Development Plan", path: "/about-university#institutional-development-plan" },
   ],
   "Leadership & Governance": [
     { name: "  Vice Chancellor", path: "/leadship-gorvernance" },
