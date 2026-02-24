@@ -117,9 +117,7 @@ const Hero = () => {
 
 
         <section className="relative h-screen w-full overflow-hidden">
-
-
-
+            
             {/* Background Video */}
             <div className="absolute inset-0 z-0">
                 <video autoPlay loop
@@ -138,13 +136,13 @@ const Hero = () => {
                     <div className={`flex flex-col relative z-10 items-center    h-50 p-10 rounded-lg relative text-center `}>
                         <div className="flex items-center  relative  ">
                             <img src={Anaryalogo} ref={engLogoRef} alt="Anarya Logo" className="w-18 sm:w-30 md:w-40  h-auto flex  " />
-                            <div className=' pt-10   md:pt-9 relative '     >
+                            <div className=' pt-5   md:pt-9 relative '     >
                                 <p ref={engTitleRef} style={{ fontFamily: "'Libre Baskerville', serif" }} className="Course text-4xl text-white sm:text-3xl  md:text-7xl font-bold"> ANARYA</p>
                                 <p ref={engSubtitleRef} className="text-2xl sm:text-base md:text-4xl text-white tracking-wide Course">  OPEN UNIVERSITY   </p>
                             </div>
                         </div>
-                        <pre ref={engTaglineRef} className="uppercase text-xs sm:text-3xl font-bold pt-2 tracking-[0.2em] md:tracking-[0.3em]   absolute mt-25 md:mt-45 text-orange-500  Course pl-7 ">  education for owner   </pre>
-                        <div className="flex items-center w-full mt-8 gap-2">
+                        <pre ref={engTaglineRef} className="uppercase text-xs sm:text-3xl font-bold pt-2 tracking-[0.4em] md:tracking-[0.3em]   absolute mt-22 md:mt-45 text-orange-500  Course pl-7 ">  education for owner   </pre>
+                        <div className="flex items-center w-full mt-4 md:mt-8 gap-2">
 
                             <div className="flex-1 border-3 border-t border-red-700"></div>
                             <div className="h-4 w-4 border-3 rounded-full border-red-700 shrink-0"></div>
@@ -159,9 +157,9 @@ const Hero = () => {
 
                         <div className="flex items-center  relative  ">
                             <img ref={hinLogoRef} src={Anaryalogo} alt="Anarya Logo" className="w-18 sm:w-20 md:w-45  h-auto flex  " />
-                            <div className=' pt-10   md:pt-3 relative'>
-                                <p ref={hinTitleRef} style={{ fontFamily: "'Libre Baskerville', serif" }} className="split-hindi text-2xl sm:text-5xl text-white md:text-9xl font-bold">अनार्य</p>
-                                <p ref={hinSubtitleRef} className="text-2xl sm:text-base md:text-5xl text-white tracking-wide  ">  मुक्त विश्वविद्यालय  </p>
+                            <div className='    md:pt-3 relative'>
+                                <p ref={hinTitleRef} style={{ fontFamily: "'Libre Baskerville', serif" }} className="split-hindi text-5xl sm:text-5xl text-white md:text-9xl font-bold">अनार्य</p>
+                                <p ref={hinSubtitleRef} className="text-2xl sm:text-base md:text-5xl text-white tracking-wide  ">  खुला विश्वविद्यालय  </p>
                             </div>
                         </div>
                         <pre ref={hinTaglineRef} className=" uppercase text-xs sm:text-2xl tracking-[0.2em] md:tracking-[0.3em] text-orange-500 font-bold  absolute mt-26 md:mt-55 ">  मालिक  बनाने  वाली शिक्षा   </pre>

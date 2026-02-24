@@ -23,6 +23,21 @@ import UpdateNoticeBoard from '../Admin/UpdateNoticeBoard';
 import ClassList from '../Admin/ClassList';
 import OnlineClasses from '../MixComponents/OnlineClasses';
 import AdminProtectedRoute from './AdminProtectedRoute';
+import AdmissionFormCertificate from '../admission Form/AdmissionFormCertificate';
+import Blog from '../MixComponents/Blog';
+import LatestNews from '../MixComponents/LatestNews';
+import NodalCentre from '../MixComponents/NodalCentre';
+import StudentCorner from '../MixComponents/StudentCorner';
+import CertificateCourse from '../ExploreCourses/CertificateCourse'
+import DiplomaCouser from '../ExploreCourses/DiplomaCouser';
+
+import PostGraduateCourse from '../ExploreCourses/PostgraduateDegreesCourse';
+import MedicalDegreesCourse from '../ExploreCourses/MedicalDegreesCourse';
+import UndergraduateDegreesCourse from '../ExploreCourses/UndergraduateDegreesCourse';
+
+
+
+
 const Router = () => {
     return (
         <> 
@@ -33,10 +48,24 @@ const Router = () => {
                     <Route path="/contact-university" element={<ContactUsUniversity />} />
                     <Route path="/faqs" element={<FAQs />} />
                     <Route path="/privacy-policy-university" element={<PrivacyPolicyUniversity />} />
-                    <Route path="leadship-gorvernance" element={<LeadshipGovernance />} />
+                    <Route path="/leadership-governance" element={<LeadshipGovernance />} />
+                    
                     <Route path="/gallery/photos" element={<Gallery />} />
                     <Route path="/notice-board" element={<NoticeBoard />} />
                     <Route path='/Online-Classes' element={<OnlineClasses/>}/>
+                    <Route path='/Admission-form-certificate' element={<AdmissionFormCertificate/>}/>
+                    <Route path="/blog" element={<Blog/>} />
+                    <Route path="/latest-news" element={<LatestNews/>}/>
+                    <Route path="/nodal-centre" element={<NodalCentre/>}/>
+                    <Route path="/student-corner" element={<StudentCorner/>}/>
+                    <Route path="/certificate-course" element={<CertificateCourse/>}/>
+                    <Route path="/diploma-course" element={<DiplomaCouser/>}/>                  
+                    <Route path="/post-graduate-course" element={<PostGraduateCourse/>}/>
+                    <Route path="/medical-degrees-course" element={<MedicalDegreesCourse/>}/>
+                    <Route path="/undergraduate-degrees-course" element={<UndergraduateDegreesCourse/>}/>
+                    <Route path ='/admission-form-certificate' element ={<AdmissionFormCertificate/>}/>
+                  
+
                 </Route>
 
 

@@ -1,206 +1,92 @@
-import React from 'react'
-import { motion } from 'framer-motion'
+import React from 'react';
+import { Link } from 'react-router-dom';
+
+const courses = [
+  {
+    title: 'Certificate Courses',
+    description: 'Quick, focused programs to gain professional skills and certifications.',
+    image: 'https://cms-resources.prd.timeshighereducation.com/sites/default/files/styles/featured_image/public/2025-01/iStock-diploma.jpg?h=97b75a66&itok=8_Ctw2Dt',
+    path: '/certificate-course',
+    alt: 'Certificate courses illustration',
+  },
+  {
+    title: 'Diploma Courses',
+    description: 'Specialized practical training for career enhancement and skill development.',
+    image: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+    path: '/diploma-course',
+    alt: 'Diploma courses illustration',
+  },
+  {
+    title: 'Undergraduate Degrees',
+    description: 'Build a strong foundation with comprehensive bachelor\'s programs.',
+    image: 'https://commencement.mit.edu/sites/default/files/2023-06/0011_2023_Undergrad_Commencement_011_GE_grads_archive.JPG',
+    path: '/undergraduate-degrees-course',
+    alt: 'Undergraduate degrees illustration',
+  },
+  {
+    title: 'Postgraduate Degrees',
+    description: 'Advanced master\'s and doctoral programs for deeper expertise.',
+    image: 'https://www.montclair.edu/responsive-media/cache/career-services/wp-content/uploads/sites/93/2018/03/Prepare-for-Graduate-School.jpg.2.2x.generic.jpg',
+    path: '/post-graduate-course',
+    alt: 'Postgraduate degrees illustration',
+  },
+  {
+    title: 'Medical Degrees',
+    description: 'Professional programs in medicine and healthcare.',
+    image: 'https://joinatlantis.com/app/uploads/2021/10/shadow-1-850x480.jpeg',
+    path: '/medical-degrees-course',
+    alt: 'Medical degrees illustration',
+  },
+];
 
 const ExploreCourses = () => {
-  const courseCategories = [
-    {
-      id: 1,
-      title: "Undergraduate Degrees",
-  
-      courses: [
-        "Bachelor of Arts (BA)",
-        "Bachelor of Commerce (B.Com)",
-        "Bachelor of Science (B.Sc)",
-        "Bachelor of Business Administration (BBA)",
-        "Bachelor of Education (B.Ed)",
-        "Bachelor of Social Work (BSW)",
-        "Bachelor of Physical Education (B.P.Ed)"
-      ],
-      color: "from-blue-50 to-blue-100",
-      borderColor: "border-blue-200",
-      textColor: "text-blue-700"
-    },
-    {
-      id: 2,
-      title: "Diploma & Certificate",
-     
-      courses: [
-        "Web Design & Development",
-        "Fashion Design",
-        "Photography",
-        "Medical Lab Technology (DMLT)",
-        "Nursing",
-        "Radiography & Imaging Technology",
-        "Physiotherapy",
-        "Hotel Management",
-        "Business Administration"
-      ],
-      color: "from-green-50 to-green-100",
-      borderColor: "border-green-200",
-      textColor: "text-green-700"
-    },
-    {
-      id: 3,
-      title: "Postgraduate Degrees",
-     
-      courses: [
-        "Master of Arts (MA)",
-        "Master of Commerce (M.Com)",
-        "Master of Science (M.Sc)",
-        "Master of Business Administration (MBA)",
-        "Master of Education (M.Ed)",
-        "Master of Social Work (MSW)",
-        "Master of Physical Education (M.P.Ed)"
-      ],
-      color: "from-purple-50 to-purple-100",
-      borderColor: "border-purple-200",
-      textColor: "text-purple-700"
-    },
-    {
-      id: 4,
-      title: "Medical Degrees",
-  
-      courses: [
-        "MBBS – Doctor (Allopathy)",
-        "BDS – Dental Doctor",
-        "BAMS – Ayurvedic Doctor",
-        "BHMS – Homeopathy Doctor",
-        "BUMS – Unani Doctor",
-        "BNYS – Naturopathy & Yoga Doctor",
-        "BVSc & AH – Veterinary Doctor"
-      ],
-      color: "from-red-50 to-red-100",
-      borderColor: "border-red-200",
-      textColor: "text-red-700"
-    }
-  ]
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3
-      }
-    }
-  }
-
-  const cardVariants = {
-    hidden: { 
-      opacity: 0, 
-      y: 50,
-      scale: 0.9 
-    },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      scale: 1,
-      transition: {
-        type: "spring",
-        stiffness: 100,
-        damping: 15
-      }
-    },
-    hover: {
-      y: -10,
-      scale: 1.02,
-      boxShadow: "0 20px 40px rgba(0,0,0,0.1)",
-      transition: {
-        type: "spring",
-        stiffness: 200
-      }
-    }
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, x: -20 },
-    visible: { opacity: 1, x: 0 }
-  }
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-12 px-4 sm:px-6 lg:px-8" id="explore-courses">
-      <div className="mx-auto">
-        {/* Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: -30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Explore <span className="text-blue-600">Courses</span>
+    <section className="bg-gray-50 py-16" id='explore-courses'>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
+            Explore Our <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">Courses</span>
           </h1>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">   Discover a wide range of academic programs and professional courses designed to shape your future </p>
-        </motion.div>
+          <p className="text-lg text-gray-600 max-w-4xl mx-auto">
+            Discover programs designed to shape your future. Each path offers unique opportunities for growth and success.
+          </p>
+        </div>
 
-        {/* Course Cards Grid */}
-        <motion.div    variants={containerVariants}
-          initial="hidden" animate="visible"   className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 "
-        >
-          {courseCategories.map((category, index) => (
-            <motion.div        key={category.id}  variants={cardVariants}
-              whileHover="hover" className={`relative rounded-2xl border ${category.borderColor} bg-gradient-to-br ${category.color} p-6 transition-all duration-300 overflow-hidden`}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          {courses.map((course, index) => (
+            <div
+              key={index}
+              className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 bg-white"
             >
-              {/* Floating background decoration */}
-              <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-white/20 blur-xl" />
-              
-              {/* Header */}
-              <div className="relative z-10">
-                <div className="flex items-center justify-between mb-4">
-                  <div>
-                    <h3 className={`text-2xl font-bold ${category.textColor}`}>     {category.title}   </h3>
-                    
-                  </div>
-                  <motion.span      initial={{ rotate: 0 }}whileHover={{ rotate: 180 }}className={`text-4xl font-bold ${category.textColor}/20`} >
-                    {index + 1}
-                  </motion.span>
-                </div>
-
-                {/* Courses List */}
-                <motion.ul        variants={containerVariants}         className="space-y-3 mt-6"         >
-                  {category.courses.map((course, i) => (
-                    <motion.li              key={i}        variants={itemVariants} transition={{ delay: i * 0.05 }}     className="flex items-start group"      >
-                      <motion.svg 
-                        className={`w-5 h-5 mt-1 mr-3 ${category.textColor} flex-shrink-0`}
-                        fill="currentColor"   viewBox="0 0 20 20"      whileHover={{ scale: 1.2 }}      >
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </motion.svg>
-                      <span className="text-gray-800 group-hover:text-gray-900 transition-colors">
-                        {course}
-                      </span>
-                    </motion.li>
-                  ))}
-                </motion.ul>
-
-                {/* View More Button */}
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className={`mt-8 w-full py-3 px-4 rounded-xl bg-white/80 ${category.textColor} font-semibold border ${category.borderColor} hover:bg-white transition-all`}
-                >
-                  Explore All Courses
-                </motion.button>
+              {/* Image with aspect ratio */}
+              <div className="aspect-[4/5] overflow-hidden">
+                <img
+                  src={course.image}
+                  alt={course.alt}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
               </div>
 
-              {/* Animated border effect */}
-              <motion.div 
-                className="absolute inset-0 border-2 border-transparent rounded-2xl"
-                animate={{
-                  borderColor: ["transparent", category.textColor, "transparent"],
-                }}
-                transition={{           duration: 3,
-                  repeat: Infinity,  repeatType: "reverse"
-                }}
-              />
-            </motion.div>
+              {/* Gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+
+              {/* Content */}
+              <div className="absolute inset-x-0 bottom-0 mb-5 p-2 text-white translate-y-4 transition-transform duration-1000 group-hover:translate-y-0">
+                <h3 className="text-lg font-bold ">{course.title}</h3>
+                <p className="text-sm opacity-90 mb-2">{course.description}</p>
+
+                <Link to={course.path} className="ml-10 ">
+                  <button className="px-6 py-3  bg-white cursor-pointer text-blue-700 rounded-full font-semibold hover:bg-blue-700 hover:text-white transition-colors duration-300">
+                    Explore Now
+                  </button>
+                </Link>
+              </div>
+            </div>
           ))}
-        </motion.div>
-
-       
+        </div>
       </div>
-    </div>
-  )
-}
+    </section>
+  );
+};
 
-export default ExploreCourses
+export default ExploreCourses;
