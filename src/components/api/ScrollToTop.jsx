@@ -6,7 +6,6 @@ const ScrollToTop = () => {
 
   useEffect(() => {
     if (hash) {
-      // section scroll
       const element = document.querySelector(hash);
       if (element) {
         setTimeout(() => {
@@ -14,7 +13,6 @@ const ScrollToTop = () => {
         }, 100);
       } 
     } else {
-      // normal route → top
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }, [pathname, hash]);

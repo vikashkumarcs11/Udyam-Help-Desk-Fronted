@@ -1,7 +1,7 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { useLocation } from "react-router-dom";
-
+import { FaRupeeSign } from "react-icons/fa";
 const AdmissionFormCertificate = () => {
   // 1. Destructure methods from useForm
   const {
@@ -18,8 +18,6 @@ const AdmissionFormCertificate = () => {
 
   // 3. The onSubmit function receiving the formatted data
   const onSubmit = (data) => {
-    // Note: File inputs return a FileList object. 
-    // You can access the file via data.photo[0], data.signature[0], etc.
 
     console.log("Form Submitted Successfully:", data);
 
@@ -100,7 +98,7 @@ const AdmissionFormCertificate = () => {
                 type="email"
                 className={inputClass()}
               />
-            </div> 
+            </div>
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -234,7 +232,7 @@ const AdmissionFormCertificate = () => {
 
             </div>
 
-            <div>
+            {/* <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Course Level <span className="text-red-600">*</span>
               </label>
@@ -249,7 +247,7 @@ const AdmissionFormCertificate = () => {
                 <option>Postgraduate</option>
                 <option>Medical</option>
               </select>
-            </div>
+            </div> */}
           </div>
         </section>
 
@@ -304,7 +302,7 @@ const AdmissionFormCertificate = () => {
           <h2 className="text-2xl font-semibold text-red-700 mb-6">
             3. Document Uploads
           </h2>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-4 gap-8">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Passport Size Photo <span className="text-red-600">*</span>
@@ -324,6 +322,19 @@ const AdmissionFormCertificate = () => {
               </label>
               <input
                 {...register("signature", { required: "Signature is required" })}
+                type="file"
+                accept="image/*"
+                className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-red-600 file:text-white"
+              />
+            </div>
+
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Highest Education Certificate <span className="text-red-600">*</span>
+              </label>
+              <input
+                {...register("HighestEducationCertificate", { required: "Highest Education Certificate is required" })}
                 type="file"
                 accept="image/*"
                 className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-red-600 file:text-white"
@@ -372,47 +383,54 @@ const AdmissionFormCertificate = () => {
           <h2 className="text-2xl font-semibold text-red-700 mb-6">
             5. Payment Details
           </h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Application Fee Paid?
-              </label>
-              <div className="flex gap-6">
-                <label><input {...register("feePaid")} type="radio" value="Yes" /> Yes</label>
-                <label><input {...register("feePaid")} type="radio" value="No" defaultChecked /> No</label>
-              </div>
+          <div className="grid md:grid-cols-2 gap-6 items-start">
+            {/* QR Code Side */}
+            <div className="text-center">
+              <div className="flex justify-center  items-center text-lg font-bold text-red-700 mb-2 ">
+                <p className="mr-2">Pay </p>
+                <FaRupeeSign className=" text-sm" />
+                <p> 4600</p></div>
+              <p className="text-sm text-gray-600 mb-4">
+                Scan this QR code using PhonePe, Google Pay, Paytm या UPI app
+              </p>
+              <img
+                src="https://www.diai.co.in/assets/qr.jpeg"
+                alt="Payment QR Code"
+                className="mx-auto w-64 h-64 object-contain border-2 border-gray-300 rounded-lg shadow-md"
+              />
             </div>
 
-            {/* Conditionally render based on 'watch' */}
-            {feePaid === "Yes" && (
-              <>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Payment Mode</label>
-                  <select {...register("paymentMode")} className="w-full px-4 py-2 border rounded-lg">
-                    <option value="">Select</option>
-                    <option>UPI</option>
-                    <option>Card</option>
-                    <option>Net Banking</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Transaction ID</label>
-                  <input {...register("transactionId")} type="text" className="w-full px-4 py-2 border rounded-lg" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Payment Date</label>
-                  <input {...register("paymentDate")} type="date" className="w-full px-4 py-2 border rounded-lg" />
-                </div>
-              </>
-            )}
+            {/* Upload Side */}
+            <div>
+              <div className="border-2 border-red-600 p-4 bg-red-50 rounded-lg text-center mb-4">
+                <p className="text-3xl font-bold text-red-700"><FaRupeeSign className="absolute ml-20 md:ml-40 text-2xl mt-2" />  4600</p>
+
+              </div>
+
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Upload Payment Screenshot <span className="text-red-600">*</span>
+              </label>
+              <input
+                {...register("paymentScreenshot", {
+                  required: "Payment Screenshot is required"
+                })}
+                type="file"
+                accept="image/*,.pdf"
+                className="block w-full text-sm text-gray-500 
+                   file:mr-4 file:py-2 file:px-4 file:rounded 
+                   file:border-0 file:bg-red-600 file:text-white 
+                   hover:file:bg-red-700 cursor-pointer"
+              />
+              <p className="mt-1 text-xs text-gray-500">
+                Upload clear screenshot of successful payment (UPI transaction ID visible हो)
+              </p>
+            </div>
           </div>
         </section>
 
         {/* 6. Declaration */}
         <section className="border-t-2 border-red-700 pt-8">
-          <h2 className="text-2xl font-semibold text-red-700 mb-6">
-            6. Declaration
-          </h2>
+          
           <div className="bg-gray-50 p-6 rounded-lg">
             <label className="flex items-start gap-3 cursor-pointer">
               <input
@@ -427,41 +445,7 @@ const AdmissionFormCertificate = () => {
             {errors.declaration && <p className="text-red-500 font-bold mt-2">{errors.declaration.message}</p>}
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6 mt-8">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Applicant Signature (Type Name)
-              </label>
-              <input
-                {...register("applicantSignature", { required: true })}
-                type="text"
-                placeholder="Type your full name"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Date
-              </label>
-              <input
-                {...register("date", { required: true })}
-                type="date"
-                defaultValue={new Date().toISOString().split("T")[0]}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Place
-              </label>
-              <input
-                {...register("place", { required: true })}
-                type="text"
-                placeholder="City"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-              />
-            </div>
-          </div>
+
         </section>
 
         {/* Submit */}

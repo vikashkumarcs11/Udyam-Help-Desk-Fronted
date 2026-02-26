@@ -1,85 +1,84 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-
+import { useTranslation } from "react-i18next";
 import Anaryalogo from "../assets/logo/LogoforFooter2.png";
 
-const dropdownItems = {
-  About: [
-    { name: "About University", path: "/about-university#about-university" },
-    { name: "Vision & Mission", path: "/about-university#vision-mission" },
-    { name: "Rules & Regulations", path: "/about-university#rules-regulations" },
-    { name: "Institutional Development Plan", path: "/about-university#institutional-development-plan" },
-  ],
-  "Leadership & Governance": [
-    { name: "Vice Chancellor", path: "/leadership-governance#vice-chancellor" },
-    { name: "Registrar", path: "/leadership-governance#registrar" },
-    { name: "Finance Officer", path: "/leadership-governance#finance-officer" },
-    { name: "Controller of Examinations", path: "/leadership-governance#controller-examinations" },
-    { name: "Academic Leadership (HoDs)", path: "/leadership-governance#hods" },
-    { name: "Governing Body", path: "/leadership-governance#governing-body" },
-  ],
-  Gallery: [
-    { name: "Photo Gallery", path: "/gallery/photos" },
-    { name: "News Gallery", path: "/gallery/news" },
-  ],
-  Notices: [
-    { name: "Announcements", path: "/notice-board?type=Announcements" },
-    { name: "Newsletters", path: "/notice-board?type=Newsletters" },
-    { name: "Recent News", path: "/notice-board?type=Recent%20News" },
-    { name: "Job Openings", path: "/notice-board?type=Job%20Openings" },
-    { name: "International", path: "/notice-board?type=International" },
-  ],
-};
-
-const primarySingleItems = [
-  { name: "Home", path: "/" },
-  { name: "Course", path: "/#explore-courses" },
-  { name: "Online Classes", path: "/Online-Classes" },
-];
-
-const secondaryItems = [
-  { name: "Nodal Centre", path: "/nodal-centre" },
-  { name: "Student Corner", path: "/student-corner" },
-  { name: "Latest News", path: "/notice-board?type=Newsletters" },
-  { name: "Blog", path: "/blog" },
-  { name: "Admission Form", path: "/admission-form-certificate" },
-];
-
-const dropdownTitles = ["About", "Leadership & Governance", "Gallery", "Notices"];
-
 export default function Navbar() {
+  const { t, i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [openMobileSection, setOpenMobileSection] = useState(null);
   const location = useLocation();
 
   const toggleMobileMenu = () => setIsOpen(!isOpen);
   const closeMobileMenu = () => setIsOpen(false);
-const prevScrollY = useRef(0);
-const [showNavbar, setShowNavbar] = useState(true);
+
+  const prevScrollY = useRef(0);
+  const [showNavbar, setShowNavbar] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
-  useEffect(() => {
-  const handleScroll = () => {
-    const currentScrollY = window.scrollY;
+  const dropdownKeys = ["About", "Leadership & Governance", "Gallery", "Notices"];
+  const dropdownItems = {
+    About: [
+      { name: t("aboutUniversity"), path: "/about-university#about-university" },
+      { name: t("visionMission"), path: "/about-university#vision-mission" },
+      { name: t("rulesRegulations"), path: "/about-university#rules-regulations" },
+      { name: t("idp"), path: "/about-university#institutional-development-plan" },
+    ],
+    "Leadership & Governance": [
+      { name: t("viceChancellor"), path: "/leadership-governance#vice-chancellor" },
+      { name: t("registrar"), path: "/leadership-governance#registrar" },
+      { name: t("financeOfficer"), path: "/leadership-governance#finance-officer" },
+      { name: t("controllerExams"), path: "/leadership-governance#controller-examinations" },
+      { name: t("academicLeadership"), path: "/leadership-governance#hods" },
+      { name: t("governingBody"), path: "/leadership-governance#governing-body" },
+    ],
 
-    // Agar 50px se kam scroll kiya hai toh hamesha dikhao (Top of the page)
-    if (currentScrollY < 50) {
-      setShowNavbar(true);
-    } 
-    // Agar user NICHE scroll kar raha hai (Down) -> Hide
-    else if (currentScrollY > lastScrollY) {
-      setShowNavbar(false);
-    } 
-    // Agar user UPAR scroll kar raha hai (Up) -> Show
-    else if (currentScrollY < lastScrollY) {
-      setShowNavbar(true);
-    }
+    Notices: [
+      { name: t("announcements"), path: "/notice-board?type=Announcements" },
+      { name: t("newsletters"), path: "/notice-board?type=Newsletters" },
+      { name: t("recentNews"), path: "/notice-board?type=Recent%20News" },
+      { name: t("jobOpenings"), path: "/notice-board?type=Job%20Openings" },
+      { name: t("international"), path: "/notice-board?type=International" },
+    ],
 
-    setLastScrollY(currentScrollY);
+    Gallery: [
+      { name: t("photoGallery"), path: "/gallery/photos" },
+      { name: t("newsGallery"), path: "/gallery/news" },
+    ],
   };
 
-  window.addEventListener("scroll", handleScroll, { passive: true });
-  return () => window.removeEventListener("scroll", handleScroll);
-}, [lastScrollY]); // lastScrollY ko dependency mein rakhein
+  const primarySingleItems = [
+
+    { name: t("course"), path: "/#explore-courses" },
+    { name: t("onlineClasses"), path: "/Online-Classes" },
+  ];
+
+  const secondaryItems = [
+    { name: t("nodalCentre"), path: "/nodal-centre" },
+    { name: t("blog"), path: "/blog" },
+  ];
+
+
+
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY < 50) {
+        setShowNavbar(true);
+      }
+      else if (currentScrollY > lastScrollY) {
+        setShowNavbar(false);
+      }
+      else if (currentScrollY < lastScrollY) {
+        setShowNavbar(true);
+      }
+
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
 
 
 
@@ -98,18 +97,16 @@ const [showNavbar, setShowNavbar] = useState(true);
     `block w-full text-left px-6 py-4 rounded-xl text-lg font-medium transition-all ${isActive ? "bg-red-600 text-white" : "text-white hover:bg-red-700/70"
     }`;
 
-  const isDropdownActive = (title) => {
-    const paths = dropdownItems[title].map((item) => item.path.split("#")[0]);
+  const isDropdownActive = (key) => {
+    const paths = dropdownItems[key].map((item) => item.path.split("#")[0]);
     return paths.some((p) => location.pathname === p);
   };
 
   return (
-   // Nav tag ki classes mein 'fixed' add karein
-<nav
-  className={`fixed top-0 w-full z-50 bg-[#1800ad] text-white shadow-2xl transition-transform duration-300 ${
-    showNavbar ? "translate-y-0" : "-translate-y-full"
-  }`}
->
+    <nav
+      className={`fixed top-0 w-full z-50 bg-[#1800ad] text-white shadow-2xl transition-transform duration-300 ${showNavbar ? "translate-y-0" : "-translate-y-full"
+        }`}
+    >
 
       {/* Top Contact Bar */}
       <div className="bg-red-700 py-3 text-center text-[13px] md:text-base font-medium ">
@@ -152,23 +149,19 @@ const [showNavbar, setShowNavbar] = useState(true);
 
             {/* Primary Row */}
             <div className="flex items-center gap-2">
-              {primarySingleItems.map((item) => (
-                <NavLink
-                  key={item.name}
-                  to={item.path}
-                  className={desktopLinkClass}
-                >
-                  {item.name}
-                </NavLink>
-              ))}
 
-              {dropdownTitles.map((title) => (
-                <div key={title} className="relative group ">
+              <NavLink to='/' className={desktopLinkClass} >
+                {t("home")}
+              </NavLink>
+
+
+              {dropdownKeys.map((key) => (
+                <div key={key} className="relative group ">
                   <button
-                    className={`px-2 py-3 rounded-xl text-base font-medium flex items-center gap-1 transition-all duration-300 group-hover:bg-red-600/70 group-hover:scale-105 ${isDropdownActive(title) ? "bg-red-600 shadow-lg" : ""
+                    className={`px-3 py-3 rounded-xl text-base font-medium flex items-center gap-1 transition-all duration-300 group-hover:bg-red-600/70 group-hover:scale-105 ${isDropdownActive(key) ? "bg-red-600 shadow-lg" : ""
                       }`}
                   >
-                    {title}
+                    {t(key === "About" ? "about" : key === "Leadership & Governance" ? "leadershipGovernance" : key.toLowerCase())}
                     <svg
                       className="w-4 h-4 transition-transform group-hover:rotate-180"
                       fill="none"
@@ -181,7 +174,7 @@ const [showNavbar, setShowNavbar] = useState(true);
 
                   <div className="absolute left-1/2 -translate-x-1/2 mt-2 w-64 bg-white/95  backdrop-blur-md text-gray-900 rounded-xl shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 scale-95 group-hover:scale-100 origin-top border border-gray-200">
                     <ul className="py-3">
-                      {dropdownItems[title].map((subItem) => (
+                      {dropdownItems[key].map((subItem) => (
                         <li key={subItem.name}>
                           <Link
                             to={subItem.path}
@@ -195,6 +188,17 @@ const [showNavbar, setShowNavbar] = useState(true);
                     </ul>
                   </div>
                 </div>
+              ))}
+
+
+              {primarySingleItems.map((item) => (
+                <NavLink
+                  key={item.name}
+                  to={item.path}
+                  className={desktopLinkClass}
+                >
+                  {item.name}
+                </NavLink>
               ))}
             </div>
 
@@ -249,7 +253,7 @@ const [showNavbar, setShowNavbar] = useState(true);
           ))}
 
           {/* Dropdown Sections (Collapsible) */}
-          {dropdownTitles.map((title) => (
+          {dropdownKeys.map((title) => (
             <div key={title}>
               <button
                 onClick={() => toggleMobileSection(title)}
@@ -298,6 +302,29 @@ const [showNavbar, setShowNavbar] = useState(true);
             ))}
           </div>
         </div>
+      </div>
+
+
+      <div className="fixed top-5 right-5 z-50 flex items-center bg-white/10 backdrop-blur-md rounded-full border border-white/20 shadow-lg overflow-hidden">
+        <button
+          onClick={() => i18n.changeLanguage("en")}
+          className={`px-5 py-2 text-sm font-medium transition-all duration-300 ${i18n.language === "en"
+              ? "bg-white text-[#1800ad] shadow-inner"
+              : "text-white hover:bg-white/20"
+            }`}
+        >
+          EN
+        </button>
+        <div className="w-px h-6 bg-white/30" /> {/* Divider */}
+        <button
+          onClick={() => i18n.changeLanguage("hi")}
+          className={`px-5 py-2 text-sm font-medium transition-all duration-300 ${i18n.language === "hi"
+              ? "bg-white text-[#1800ad] shadow-inner"
+              : "text-white hover:bg-white/20"
+            }`}
+        >
+          हिंदी
+        </button>
       </div>
     </nav>
   );

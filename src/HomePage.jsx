@@ -1,12 +1,10 @@
 import React from 'react'
-import Footer from './components/footer/Footer'
-import Navbar from './components/navbar/Navbar'
 import Hero from './components/Hero'
 import TheAnaryaAdvantage from './components/MixComponents/TheAnaryaAdvantage'
 import ExploreCourses from './components/ExploreCourses/ExploreCourses'
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import ScrollToTop from "./components/api/ScrollToTop";
+
 const HomePage = () => {
 
   const location = useLocation();
@@ -22,14 +20,10 @@ const HomePage = () => {
     }
   }, [location]);
   return (
-    <>
-
-     
+    <>   
       <Hero />
       <TheAnaryaAdvantage />
       <ExploreCourses />
-      
-
     </>
   )
 }
