@@ -24,13 +24,13 @@ import ClassList from '../Admin/ClassList';
 import OnlineClasses from '../MixComponents/OnlineClasses';
 import AdminProtectedRoute from './AdminProtectedRoute';
 import AdmissionFormCertificate from '../admission Form/AdmissionFormCertificate';
-import Blog from '../MixComponents/Blog';
+import AllBlogsList from '../blogs/AllBlogsList';
 import LatestNews from '../MixComponents/LatestNews';
 import NodalCentre from '../MixComponents/NodalCentre';
 import StudentCorner from '../MixComponents/StudentCorner';
 import CertificateCourse from '../ExploreCourses/CertificateCourse'
 import DiplomaCouser from '../ExploreCourses/DiplomaCouser';
-
+import BlogAdmin from '../Admin/BlogAdmin'
 import PostGraduateCourse from '../ExploreCourses/PostgraduateDegreesCourse';
 import MedicalDegreesCourse from '../ExploreCourses/MedicalDegreesCourse';
 import UndergraduateDegreesCourse from '../ExploreCourses/UndergraduateDegreesCourse';
@@ -40,7 +40,7 @@ import UndergraduateDegreesCourse from '../ExploreCourses/UndergraduateDegreesCo
 
 const Router = () => {
     return (
-        <> 
+        <>
             <Routes>
                 <Route path="/" element={<UserLayout />}>
                     <Route index element={<HomePage />} />
@@ -49,30 +49,30 @@ const Router = () => {
                     <Route path="/faqs" element={<FAQs />} />
                     <Route path="/privacy-policy-university" element={<PrivacyPolicyUniversity />} />
                     <Route path="/leadership-governance" element={<LeadshipGovernance />} />
-                    
+
                     <Route path="/gallery/photos" element={<Gallery />} />
                     <Route path="/notice-board" element={<NoticeBoard />} />
-                    <Route path='/Online-Classes' element={<OnlineClasses/>}/>
-                    <Route path='/Admission-form-certificate' element={<AdmissionFormCertificate/>}/>
-                    <Route path="/blog" element={<Blog/>} />
-                    <Route path="/latest-news" element={<LatestNews/>}/>
-                    <Route path="/nodal-centre" element={<NodalCentre/>}/>
-                    <Route path="/student-corner" element={<StudentCorner/>}/>
-                    <Route path="/certificate-course" element={<CertificateCourse/>}/>
-                    <Route path="/diploma-course" element={<DiplomaCouser/>}/>                  
-                    <Route path="/post-graduate-course" element={<PostGraduateCourse/>}/>
-                    <Route path="/medical-degrees-course" element={<MedicalDegreesCourse/>}/>
-                    <Route path="/undergraduate-degrees-course" element={<UndergraduateDegreesCourse/>}/>
-                    <Route path ='/admission-form-certificate' element ={<AdmissionFormCertificate/>}/>
-                  
+                    <Route path='/Online-Classes' element={<OnlineClasses />} />
+                    <Route path='/Admission-form-certificate' element={<AdmissionFormCertificate />} />
+                    <Route path="/blog" element={<AllBlogsList />} />
+                    <Route path="/latest-news" element={<LatestNews />} />
+                    <Route path="/nodal-centre" element={<NodalCentre />} />
+                    <Route path="/student-corner" element={<StudentCorner />} />
+                    <Route path="/certificate-course" element={<CertificateCourse />} />
+                    <Route path="/diploma-course" element={<DiplomaCouser />} />
+                    <Route path="/post-graduate-course" element={<PostGraduateCourse />} />
+                    <Route path="/medical-degrees-course" element={<MedicalDegreesCourse />} />
+                    <Route path="/undergraduate-degrees-course" element={<UndergraduateDegreesCourse />} />
+                    <Route path='/admission-form-certificate' element={<AdmissionFormCertificate />} />
+
 
                 </Route>
 
 
-
+                {/* <AdminProtectedRoute>  */}
 
                 <Route path="/admin/sign-in" element={<AdminSign />} />
-                <Route path='admin' element={<AdminProtectedRoute> <AdminLayout /> </AdminProtectedRoute>}>
+                <Route path='admin' element={<AdminLayout />}>
                     <Route path='notice-list' element={<NoticeList />} />
                     <Route path='add-notice-management' element={<AddNewNotice />} />
                     <Route path='admin_profile' element={<AdminProfile />} />
@@ -80,8 +80,8 @@ const Router = () => {
                     <Route path='EditProfile' element={<EditProfile />} />
                     <Route path='ChangePassword' element={<ChangePasswaord />} />
                     <Route path='upload-photo' element={<UploadImage />} />
-                   
-                    <Route path='all-class-list' element={<ClassList/>}/>
+                    <Route path='blog_management' element={<BlogAdmin />} />
+                    <Route path='all-class-list' element={<ClassList />} />
 
                 </Route>
 

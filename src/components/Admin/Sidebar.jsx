@@ -24,7 +24,7 @@ const Sidebar = () => {
       navigate("/admin/sign-in");
     }
   };
- 
+
 
 
   return (
@@ -46,20 +46,24 @@ const Sidebar = () => {
         <hr className="mb-3" />
 
         <nav className="flex-1 px-4   overflow-y-auto">
-          <NavLink to="notice-list" onClick={() => {}} className={linkClass}>
+          <NavLink to="notice-list" onClick={() => { }} className={linkClass}>
             <IoMdContact className="text-xl" /> Notice Management
           </NavLink>
 
-          <NavLink to="all-class-list" onClick={() => {}} className={linkClass}>
-            <MdBookOnline  className="text-xl"/>
+          <NavLink to="all-class-list" onClick={() => { }} className={linkClass}>
+            <MdBookOnline className="text-xl" />
             Online Class Management
           </NavLink>
 
-          <NavLink to="upload-photo" onClick={() => {}} className={linkClass}>
+          <NavLink to="upload-photo" onClick={() => { }} className={linkClass}>
             <MdAnnouncement className="text-xl" /> Gallery Management
           </NavLink>
 
-          <NavLink to="admin_profile" onClick={() => {}} className={linkClass}>
+          <NavLink to="blog_management" onClick={() => { }} className={linkClass}>
+            <MdAnnouncement className="text-xl" /> Blog Management
+          </NavLink>
+
+          <NavLink to="admin_profile" onClick={() => { }} className={linkClass}>
             <IoMdContact className="text-xl" /> Admin Profile
           </NavLink>
         </nav>

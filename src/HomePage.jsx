@@ -4,6 +4,7 @@ import TheAnaryaAdvantage from './components/MixComponents/TheAnaryaAdvantage'
 import ExploreCourses from './components/ExploreCourses/ExploreCourses'
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import MainDivNotice from './components/HomePageNotice/MainDivNotice';
 
 const HomePage = () => {
 
@@ -20,8 +21,9 @@ const HomePage = () => {
     }
   }, [location]);
   return (
-    <>   
+    <>
       <Hero />
+      <MainDivNotice />
       <TheAnaryaAdvantage />
       <ExploreCourses />
     </>

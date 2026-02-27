@@ -93,15 +93,11 @@ const AddNewNotice = () => {
 
         try {
             let uploadedPdfUrl = '';
-
-            // 🔥 Upload PDF first (if exists)
             if (pdfFile) {
                 uploadedPdfUrl = await handleUploadPdf();
             }
 
             const finalTitle = `[${noticeType}] ${title.trim()}`;
-
-            // 🔥 Create notice AFTER PDF upload
             const response = await api.post(
                 'admin/notices/create',
                 {
@@ -122,7 +118,6 @@ const AddNewNotice = () => {
 
             toast.success('Notice created successfully!');
             navigate('/admin/notice-list');
-            // Reset form
             setTitle('');
             setDescription('');
             setNoticeType('');

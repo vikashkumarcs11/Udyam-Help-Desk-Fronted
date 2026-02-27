@@ -110,9 +110,8 @@ export default function Navbar() {
 
       {/* Top Contact Bar */}
       <div className="bg-red-700 py-3 text-center text-[13px] md:text-base font-medium ">
-        <span>Admission Enquiry Contact & WhatsApp Number: </span>
-        <a
-          href="https://wa.me/919473387603"
+        <span>{t("admissionEnquiry")} </span>
+        <a href="https://wa.me/919473387603"
           target="_blank"
           rel="noopener noreferrer"
           className="font-bold hover:text-yellow-300 transition-colors"
