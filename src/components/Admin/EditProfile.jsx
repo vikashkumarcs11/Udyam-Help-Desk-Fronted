@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
-import toast from 'react-hot-toast';
-import api from '../api/axios';
-import { useAuth } from '../Context/AuthContext';
+
 
 const EditProfile = () => {
-    const { user, setUser, token } = useAuth();
+  
     const navigate = useNavigate();
     const { register, handleSubmit, setValue, reset, formState: { errors } } = useForm();
 
@@ -15,99 +13,16 @@ const EditProfile = () => {
     const [imageBase64, setImageBase64] = useState("");
 
     const handleImageChange = (e) => {
-        const file = e.target.files[0];
-        if (file) {
-            if (file.size > 2 * 1024 * 1024) {
-                toast.error("File size should be less than 2MB", { className: "big-toast" });
-                return;
-            }
-            setPreviewImage(URL.createObjectURL(file));
-
-            const reader = new FileReader();
-            reader.onloadend = () => {
-                const base64String = reader.result;
-
-                setImageBase64(base64String.split(',')[1]);
-                setValue("profilePhotoPath", base64String);
-            };
-            reader.readAsDataURL(file);
-        }
+       
     };
 
     const onSubmit = async (data) => {
-        const activeToken = token || localStorage.getItem("userToken");
-
-        if (!activeToken) {
-            toast.error("Session expired. Please login again.", { className: "big-toast" });
-            navigate("/login");
-            return;
-        }
-        try {
-            setIsLoading(true);
-            let finalImageUrl = user?.profilePhotoPath || "";
-            if (data.profilePhotoPath && data.profilePhotoPath.startsWith('data:image')) {
-                toast.loading("Uploading image...", { id: "upload", className: "big-toast" });
-
-                const uploadRes = await api.post("/auth/upload-base64-images-on-s3-bucket",
-                    [imageBase64],
-                    {
-                        headers: {
-                            Authorization: `Bearer ${activeToken}`,
-                            'Content-Type': 'application/json'
-                        }
-                    }
-                );
-                finalImageUrl = uploadRes.data?.responseBody?.[0] || uploadRes.data?.responseBody?.imageUrl || "";
-                toast.success("Image uploaded!", { id: "upload", className: "big-toast" });
-            }
-            const payload = {
-                ...data,
-                profilePhotoPath: finalImageUrl,
-                block: data.district
-            };
-            const response = await api.put("admin/update-profile", payload, {
-                headers: { Authorization: `Bearer ${activeToken}` }
-            });
-
-            if (response.status === 200 || response.data?.status === 200) {
-                toast.success("Profile updated successfully!", { className: "big-toast" });
-                const updatedUser = { ...user, ...payload };
-                localStorage.setItem("user", JSON.stringify(updatedUser));
-                setUser(updatedUser);
-                setTimeout(() => navigate('/admin/notice-list'), 1500);
-            }
-        } catch (err) {
-            console.error(err);
-            toast.error(err.response?.data?.message || "Update Failed", { className: "big-toast" });
-        } finally {
-            setIsLoading(false);
-        }
+       
     };
     useEffect(() => {
-        const fetchProfile = async () => {
-            try {
-                const activeToken = token || localStorage.getItem("userToken");
-                if (!activeToken) return;
-
-                const res = await api.get("auth/my-account", {
-                    headers: {
-                        Authorization: `Bearer ${activeToken}`
-                    }
-                });
-
-                const userData = res.data?.responseBody || res.data;
-                reset(userData);
-                setPreviewImage(userData.profilePhotoPath);
-
-                localStorage.setItem("user", JSON.stringify(userData));
-
-            } catch (err) {
-                console.error("Profile fetch failed", err);
-            }
-        };
-
-        fetchProfile();
-    }, [token, reset,]);
+       
+       
+    }, []);
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 animate-fadeIn bg-white p-6 rounded-2xl shadow-sm">
@@ -166,6 +81,7 @@ const EditProfile = () => {
         </form>
     );
 };
+
 
 const InputGroup = ({ label, name, register, error }) => (
     <div>

@@ -1,23 +1,5 @@
 @import "tailwindcss";
 
-body {
-  font-family: 'PT Serif', serif;
-   
-}
-
-
-
-
-
-/* Hide scrollbar but allow scroll */
-.scroller-none::-webkit-scrollbar {
-  display: none;
-}
-.scroller-none {
-  -ms-overflow-style: none;  
-  scrollbar-width: none;    
-}
-
 
 
 
@@ -35,64 +17,10 @@ input[type="password"]::-ms-clear {
   display: none !important;
 }
 
-/* Desktop (default) React toast*/
-.big-toast {
-  width: 500px !important;
-  min-height: 100px !important;
-  font-size: 20px !important;
-  padding: 24px !important;
-  border-radius: 16px !important;
-  font-weight: 600 !important;
-  display: flex !important;
-  align-items: center !important;
-}
-
-.big-toast .Toastify__toast-icon {
-  width: 35px !important;
-  margin-right: 20px !important;
-}
-
-
-@media (max-width: 768px) {
-  .big-toast {
-    width: 70vw !important;
-    font-size: 18px !important;
-    min-height: 50px !important;
-    padding: 16px !important;
-  }
-
-  .big-toast .Toastify__toast-icon {
-    width: 24px !important;
-    margin-right: 12px !important;
-  }
-}
-
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fadeIn {
-  animation: fadeIn 0.2s ease-out;
-}
 
 
 
 
-
-
-
-html {
-  scroll-behavior: smooth;
-}
 
 
 

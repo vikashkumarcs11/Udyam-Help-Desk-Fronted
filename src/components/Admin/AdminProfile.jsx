@@ -1,49 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import ChangePassword from './ChangePassword';
 import EditProfile from './EditProfile';
-import { useAuth } from '../Context/AuthContext';
-import api from '../api/axios';
+
 const AdminProfile = () => {
 
 
   const [activeTab, setActiveTab] = useState('view');
-  const { user, setUser, token } = useAuth();
 
-  useEffect(() => {
-    const fetchProfile = async () => {
-      try {
-        const activeToken = token;
-        if (!activeToken) return;
-
-        const res = await api.get("auth/my-account", {
-          headers: {
-            Authorization: `Bearer ${activeToken}`,
-          },
-        });
-
-        const userData = res.data?.responseBody || res.data;
-        setUser(userData);
-
-        console.log("API DATA:", userData);
-      } catch (err) {
-        console.error("Profile fetch failed", err);
-      }
-    };
-
-    if (token) {
-      fetchProfile();
-    }
-  }, [token]);
-  ;
-
-  if (!user || Object.keys(user).length === 0) {
-    return (
-      <div className="min-h-screen flex items-center justify-center text-gray-500">
-        Loading profile...
-      </div>
-    );
-  }
-
+ 
 
 
 

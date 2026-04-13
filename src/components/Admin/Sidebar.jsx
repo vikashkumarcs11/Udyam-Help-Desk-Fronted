@@ -1,16 +1,16 @@
-import { Link, Navigate, NavLink } from "react-router-dom";
+import {  NavLink } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { IoMdContact } from "react-icons/io";
-import { MdBookOnline } from "react-icons/md";
-import { MdAnnouncement } from "react-icons/md";
 
+import logo from "../../assets/UDYAMLOGO.jpeg"
 import { FaSignOutAlt } from "react-icons/fa";
-import { useAuth } from "../Context/AuthContext";
+
 import AdminFooter from "./AdminFooter";
+import { useState } from "react";
 
 const Sidebar = () => {
   const navigate = useNavigate();
-  const { user, setUser, logout, token } = useAuth();
+  const [user, setUser] = useState()
 
   const linkClass = ({ isActive }) =>
     `flex items-center gap-3 px-3 py-3 my-2  rounded-lg  transition-colors duration-200
@@ -19,9 +19,9 @@ const Sidebar = () => {
   const handleClick = () => {
     if (user) {
       logout();
-      navigate("/admin/sign-in");
+      navigate("/sign-in");
     } else {
-      navigate("/admin/sign-in");
+      navigate("/sign-in");
     }
   };
 
@@ -32,35 +32,18 @@ const Sidebar = () => {
       <div className="h-screen w-75 bg-blue-900 text-white flex flex-col shadow-xl  sticky top-0  flex-shrink-0">
         <div className="p-4 flex justify-center items-center gap-4">
           <img
-            src={user?.profilePhotoPath}
+            src={logo}
             alt=""
-            className="border border-amber-600 h-25 w-25 rounded-full"
+            className=""
           />
-          <div>
-            <h2 className=" font-extrabold text-red-600 text-4xl">ANARYA</h2>
-            <p className="text-xs md:text-xl  mt-1">Open University</p>
 
-            <p>{user?.fullName}</p>
-          </div>
         </div>
         <hr className="mb-3" />
 
         <nav className="flex-1 px-4   overflow-y-auto">
-          <NavLink to="notice-list" onClick={() => { }} className={linkClass}>
-            <IoMdContact className="text-xl" /> Notice Management
-          </NavLink>
 
-          <NavLink to="all-class-list" onClick={() => { }} className={linkClass}>
-            <MdBookOnline className="text-xl" />
-            Online Class Management
-          </NavLink>
-
-          <NavLink to="upload-photo" onClick={() => { }} className={linkClass}>
-            <MdAnnouncement className="text-xl" /> Gallery Management
-          </NavLink>
-
-          <NavLink to="blog_management" onClick={() => { }} className={linkClass}>
-            <MdAnnouncement className="text-xl" /> Blog Management
+          <NavLink to="admin_profile" onClick={() => { }} className={linkClass}>
+            <IoMdContact className="text-xl" /> Dashboard
           </NavLink>
 
           <NavLink to="admin_profile" onClick={() => { }} className={linkClass}>
